@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -225,10 +226,8 @@ func hasValidRekinPk(pkPegawais []client.PkPenetapanResponse) bool {
 			if strings.TrimSpace(ind.Indikator) == "" || len(ind.Targets) == 0 {
 				continue
 			}
-			for _, tgt := range ind.Targets {
-				if isValidTargetPk(tgt) {
-					return true
-				}
+			if slices.ContainsFunc(ind.Targets, isValidTargetPk) {
+				return true
 			}
 		}
 

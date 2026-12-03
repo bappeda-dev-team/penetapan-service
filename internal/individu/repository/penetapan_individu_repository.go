@@ -24,6 +24,7 @@ func (repo *PenetapanIndividuRepository) FindPkIndividus(
 	req domain.SnapshotPenetapan,
 ) ([]domain.PkPenetapan, error) {
 
+	// TODO: tambah levelPk setelah migrasi tambah levelPegawai
 	const query = `
 		SELECT
 			pk.id,

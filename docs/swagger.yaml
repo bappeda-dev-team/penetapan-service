@@ -45,6 +45,9 @@ definitions:
       kode_opd:
         example: 1.22.33
         type: string
+      level_pegawai:
+        example: level_2
+        type: string
       pegawai_id:
         example: "199887766"
         type: string
@@ -1199,6 +1202,14 @@ paths:
         name: tahun
         required: true
         type: integer
+      - description: Level Pegawai (opsional)
+        enum:
+        - level_1
+        - level_2
+        - level_3
+        in: query
+        name: levelPegawai
+        type: string
       produces:
       - application/json
       responses:
@@ -1296,16 +1307,19 @@ paths:
         name: kodeOpd
         required: true
         type: string
-      - description: Bulan Renaksi
-        in: query
-        name: bulan
-        required: true
-        type: integer
       - description: Tahun Penetapan
         in: query
         name: tahun
         required: true
         type: integer
+      - description: Level Pegawai (opsional)
+        enum:
+        - level_1
+        - level_2
+        - level_3
+        in: query
+        name: levelPegawai
+        type: string
       produces:
       - application/json
       responses:
@@ -1346,6 +1360,14 @@ paths:
         name: tahun
         required: true
         type: integer
+      - description: Level Pegawai (opsional)
+        enum:
+        - level_1
+        - level_2
+        - level_3
+        in: query
+        name: levelPegawai
+        type: string
       produces:
       - application/json
       responses:

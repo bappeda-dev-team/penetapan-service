@@ -18,9 +18,10 @@ import (
 // @Accept      json
 // @Produce     json
 //
-// @Param       pegawaiId query string true "Id Pegawai"
-// @Param       kodeOpd query string true "Kode OPD"
-// @Param       tahun   query int    true "Tahun Penetapan"
+// @Param       pegawaiId    query string true  "Id Pegawai"
+// @Param       kodeOpd      query string true  "Kode OPD"
+// @Param       tahun        query int    true  "Tahun Penetapan"
+// @Param       levelPegawai query string false "Level Pegawai (opsional)" Enums(level_1, level_2, level_3)
 //
 // @Success     200 {object} web.Response[web.RekinIndividuResponse] 	"Berhasil mengambil data rekin individu"
 // @Failure     400 {object} web.ValidationErrorResponse                "Bad Request"
@@ -41,6 +42,8 @@ func (app *Application) RekinIndividuHandler(
 	kodeOpd := query.Get("kodeOpd")
 
 	tahunStr := query.Get("tahun")
+
+	levelPegawai := query.Get("levelPegawai")
 
 	var tahun int
 
@@ -75,9 +78,10 @@ func (app *Application) RekinIndividuHandler(
 	}
 
 	request := web.SyncPenetapanRequest{
-		PegawaiId: pegawaiId,
-		KodeOpd:   kodeOpd,
-		Tahun:     tahun,
+		PegawaiId:    pegawaiId,
+		KodeOpd:      kodeOpd,
+		Tahun:        tahun,
+		LevelPegawai: levelPegawai,
 	}
 
 	result, err := app.IndividuService.FindRekinsIndividu(
@@ -272,9 +276,10 @@ func (app *Application) SyncRenjaIndividuHandler(
 // @Accept      json
 // @Produce     json
 //
-// @Param       pegawaiId query string true "Id Pegawai"
-// @Param       kodeOpd query string true "Kode OPD"
-// @Param       tahun   query int    true "Tahun Penetapan"
+// @Param       pegawaiId    query string true  "Id Pegawai"
+// @Param       kodeOpd      query string true  "Kode OPD"
+// @Param       tahun        query int    true  "Tahun Penetapan"
+// @Param       levelPegawai query string false "Level Pegawai (opsional)" Enums(level_1, level_2, level_3)
 //
 // @Success     200 {object} web.Response[web.RenjaIndividuResponse] 	"Berhasil mengambil data rekin individu"
 // @Failure     400 {object} web.ValidationErrorResponse                "Bad Request"
@@ -295,6 +300,8 @@ func (app *Application) RenjaIndividuHandler(
 	kodeOpd := query.Get("kodeOpd")
 
 	tahunStr := query.Get("tahun")
+
+	levelPegawai := query.Get("levelPegawai")
 
 	var tahun int
 
@@ -329,9 +336,10 @@ func (app *Application) RenjaIndividuHandler(
 	}
 
 	request := web.SyncPenetapanRequest{
-		PegawaiId: pegawaiId,
-		KodeOpd:   kodeOpd,
-		Tahun:     tahun,
+		PegawaiId:    pegawaiId,
+		KodeOpd:      kodeOpd,
+		Tahun:        tahun,
+		LevelPegawai: levelPegawai,
 	}
 
 	result, err := app.IndividuService.FindRenjaIndividu(
@@ -362,10 +370,10 @@ func (app *Application) RenjaIndividuHandler(
 // @Accept      json
 // @Produce     json
 //
-// @Param       pegawaiId query string true "Id Pegawai"
-// @Param       kodeOpd query string true "Kode OPD"
-// @Param       bulan   query int    true "Bulan Renaksi"
-// @Param       tahun   query int    true "Tahun Penetapan"
+// @Param       pegawaiId    query string true  "Id Pegawai"
+// @Param       kodeOpd      query string true  "Kode OPD"
+// @Param       tahun        query int    true  "Tahun Penetapan"
+// @Param       levelPegawai query string false "Level Pegawai (opsional)" Enums(level_1, level_2, level_3)
 //
 // @Success     200 {object} web.Response[web.RenaksiPenetapanIndividuResponse] 	"Berhasil mengambil data rekin individu"
 // @Failure     400 {object} web.ValidationErrorResponse                		"Bad Request"
@@ -388,6 +396,8 @@ func (app *Application) RenaksiIndividuHandler(
 	bulanStr := query.Get("bulan")
 
 	tahunStr := query.Get("tahun")
+
+	levelPegawai := query.Get("levelPegawai")
 
 	var bulan, tahun int
 
@@ -436,10 +446,11 @@ func (app *Application) RenaksiIndividuHandler(
 	}
 
 	request := web.SyncPenetapanRequest{
-		PegawaiId: pegawaiId,
-		KodeOpd:   kodeOpd,
-		Tahun:     tahun,
-		Bulan:     bulan,
+		PegawaiId:    pegawaiId,
+		KodeOpd:      kodeOpd,
+		Tahun:        tahun,
+		Bulan:        bulan,
+		LevelPegawai: levelPegawai,
 	}
 
 	result, err := app.IndividuService.FindRenaksiIndividu(

@@ -8,6 +8,7 @@ import (
 
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/client"
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/domain"
+	"github.com/bappeda-dev-team/penetapan-service/internal/individu/helper"
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/repository"
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/service/sync"
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/web"
@@ -41,11 +42,22 @@ func (s *PenetapanIndividuService) FindRekinsIndividu(
 ) (web.RekinPenetapanIndividuResponse, error) {
 	s.Logger.Info("FindRekinsIndividu")
 
+	var levelPk int
+	// mapping level pegawai ke level pk
+	if req.LevelPegawai != "" {
+		var errLevel error
+		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		if errLevel != nil {
+			return web.RekinPenetapanIndividuResponse{}, errLevel
+		}
+	}
+
 	snapshot := domain.SnapshotPenetapan{
 		JenisSnapshot:  domain.JenisPenetapanPk,
 		PegawaiId:      req.PegawaiId,
 		KodeOpd:        req.KodeOpd,
 		Tahun:          req.Tahun,
+		LevelPk:        levelPk,
 		SnapshotStatus: domain.SnapshotStatusActive,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
@@ -58,6 +70,17 @@ func (s *PenetapanIndividuService) FindRekinsIndividu(
 	pkIndividus, err := s.Repo.FindPkIndividus(ctx, snapshot)
 	if err != nil {
 		return web.RekinPenetapanIndividuResponse{}, err
+	}
+	// TODO DELETE AFTER MIGRATING
+	// filter pk disini, karena jika di db, ada yang bakal error
+	if levelPk > 0 {
+		var filteredPks []domain.PkPenetapan
+		for _, pk := range pkIndividus {
+			if pk.LevelPk == levelPk {
+				filteredPks = append(filteredPks, pk)
+			}
+		}
+		pkIndividus = filteredPks
 	}
 	pkIndividuIds := make([]int64, 0, len(pkIndividus))
 	for _, pk := range pkIndividus {
@@ -406,11 +429,22 @@ func (s *PenetapanIndividuService) FindRenjaIndividu(
 ) (web.RenjaIndividuResponse, error) {
 	s.Logger.Info("FindRenjaIndividu")
 
+	var levelPk int
+	// mapping level pegawai ke level pk
+	if req.LevelPegawai != "" {
+		var errLevel error
+		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		if errLevel != nil {
+			return web.RenjaIndividuResponse{}, errLevel
+		}
+	}
+
 	snapshot := domain.SnapshotPenetapan{
 		JenisSnapshot: domain.JenisPenetapanRenjaIndividu,
 		PegawaiId:     req.PegawaiId,
 		KodeOpd:       req.KodeOpd,
 		Tahun:         req.Tahun,
+		LevelPk:       levelPk,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
 	if err != nil {
@@ -422,6 +456,17 @@ func (s *PenetapanIndividuService) FindRenjaIndividu(
 	renjas, err := s.Repo.FindRenjaIndividu(ctx, snapshot)
 	if err != nil {
 		return web.RenjaIndividuResponse{}, err
+	}
+	// TODO DELETE AFTER MIGRATING
+	// filter pk disini, karena jika di db, ada yang bakal error
+	if levelPk > 0 {
+		var filteredRenjas []domain.RenjaIndividu
+		for _, pk := range renjas {
+			if pk.LevelPk == levelPk {
+				filteredRenjas = append(filteredRenjas, pk)
+			}
+		}
+		renjas = filteredRenjas
 	}
 	renjaIds := make([]int64, 0, len(renjas))
 	for _, r := range renjas {
@@ -546,12 +591,23 @@ func (s *PenetapanIndividuService) FindRenaksiIndividu(
 ) (web.RenaksiPenetapanIndividuResponse, error) {
 	s.Logger.Info("FindRenaksiIndividu")
 
+	var levelPk int
+	// mapping level pegawai ke level pk
+	if req.LevelPegawai != "" {
+		var errLevel error
+		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		if errLevel != nil {
+			return web.RenaksiPenetapanIndividuResponse{}, errLevel
+		}
+	}
+
 	snapshot := domain.SnapshotPenetapan{
 		JenisSnapshot: domain.JenisPenetapanPk,
 		PegawaiId:     req.PegawaiId,
 		KodeOpd:       req.KodeOpd,
 		Tahun:         req.Tahun,
 		Bulan:         req.Bulan,
+		LevelPk:       levelPk,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
 	if err != nil {
@@ -563,6 +619,17 @@ func (s *PenetapanIndividuService) FindRenaksiIndividu(
 	pkIndividus, err := s.Repo.FindPkIndividus(ctx, snapshot)
 	if err != nil {
 		return web.RenaksiPenetapanIndividuResponse{}, err
+	}
+	// TODO DELETE AFTER MIGRATING
+	// filter pk disini, karena jika di db, ada yang bakal error
+	if levelPk > 0 {
+		var filteredPks []domain.PkPenetapan
+		for _, pk := range pkIndividus {
+			if pk.LevelPk == levelPk {
+				filteredPks = append(filteredPks, pk)
+			}
+		}
+		pkIndividus = filteredPks
 	}
 	pkIndividuIds := make([]int64, 0, len(pkIndividus))
 	for _, pk := range pkIndividus {

@@ -30,10 +30,11 @@ type SyncPenetapanSummary struct {
 }
 
 type SyncPenetapanRequest struct {
-	PegawaiId string `json:"pegawai_id" example:"199887766"`
-	KodeOpd   string `json:"kode_opd" example:"1.22.33"`
-	Tahun     int    `json:"tahun" example:"2025"`
-	Bulan     int    `json:"bulan" example:"5"`
+	PegawaiId    string `json:"pegawai_id" example:"199887766"`
+	KodeOpd      string `json:"kode_opd" example:"1.22.33"`
+	Tahun        int    `json:"tahun" example:"2025"`
+	Bulan        int    `json:"bulan" example:"5"`
+	LevelPegawai string `json:"level_pegawai" example:"level_2"`
 }
 
 func ValidateSyncPenetapanRequest(v *validator.Validator, syncRequest *SyncPenetapanRequest) {

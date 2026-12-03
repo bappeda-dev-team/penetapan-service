@@ -78,6 +78,17 @@ const docTemplate = `{
                         "name": "tahun",
                         "in": "query",
                         "required": true
+                    },
+                    {
+                        "enum": [
+                            "level_1",
+                            "level_2",
+                            "level_3"
+                        ],
+                        "type": "string",
+                        "description": "Level Pegawai (opsional)",
+                        "name": "levelPegawai",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -224,17 +235,21 @@ const docTemplate = `{
                     },
                     {
                         "type": "integer",
-                        "description": "Bulan Renaksi",
-                        "name": "bulan",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "integer",
                         "description": "Tahun Penetapan",
                         "name": "tahun",
                         "in": "query",
                         "required": true
+                    },
+                    {
+                        "enum": [
+                            "level_1",
+                            "level_2",
+                            "level_3"
+                        ],
+                        "type": "string",
+                        "description": "Level Pegawai (opsional)",
+                        "name": "levelPegawai",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -293,6 +308,17 @@ const docTemplate = `{
                         "name": "tahun",
                         "in": "query",
                         "required": true
+                    },
+                    {
+                        "enum": [
+                            "level_1",
+                            "level_2",
+                            "level_3"
+                        ],
+                        "type": "string",
+                        "description": "Level Pegawai (opsional)",
+                        "name": "levelPegawai",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -1095,6 +1121,10 @@ const docTemplate = `{
                 "kode_opd": {
                     "type": "string",
                     "example": "1.22.33"
+                },
+                "level_pegawai": {
+                    "type": "string",
+                    "example": "level_2"
                 },
                 "pegawai_id": {
                     "type": "string",
