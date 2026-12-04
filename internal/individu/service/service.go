@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/bappeda-dev-team/penetapan-service/internal/individu/client"
@@ -42,11 +43,11 @@ func (s *PenetapanIndividuService) FindRekinsIndividu(
 ) (web.RekinPenetapanIndividuResponse, error) {
 	s.Logger.Info("FindRekinsIndividu")
 
-	var levelPk int
+	var levelPks []int
 	// mapping level pegawai ke level pk
 	if req.LevelPegawai != "" {
 		var errLevel error
-		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		levelPks, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
 		if errLevel != nil {
 			return web.RekinPenetapanIndividuResponse{}, errLevel
 		}
@@ -57,7 +58,7 @@ func (s *PenetapanIndividuService) FindRekinsIndividu(
 		PegawaiId:      req.PegawaiId,
 		KodeOpd:        req.KodeOpd,
 		Tahun:          req.Tahun,
-		LevelPk:        levelPk,
+		LevelPk:        levelPks,
 		SnapshotStatus: domain.SnapshotStatusActive,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
@@ -73,10 +74,10 @@ func (s *PenetapanIndividuService) FindRekinsIndividu(
 	}
 	// TODO DELETE AFTER MIGRATING
 	// filter pk disini, karena jika di db, ada yang bakal error
-	if levelPk > 0 {
+	if len(levelPks) > 0 {
 		var filteredPks []domain.PkPenetapan
 		for _, pk := range pkIndividus {
-			if pk.LevelPk == levelPk {
+			if slices.Contains(levelPks, pk.LevelPk) {
 				filteredPks = append(filteredPks, pk)
 			}
 		}
@@ -429,11 +430,11 @@ func (s *PenetapanIndividuService) FindRenjaIndividu(
 ) (web.RenjaIndividuResponse, error) {
 	s.Logger.Info("FindRenjaIndividu")
 
-	var levelPk int
+	var levelPks []int
 	// mapping level pegawai ke level pk
 	if req.LevelPegawai != "" {
 		var errLevel error
-		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		levelPks, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
 		if errLevel != nil {
 			return web.RenjaIndividuResponse{}, errLevel
 		}
@@ -444,7 +445,7 @@ func (s *PenetapanIndividuService) FindRenjaIndividu(
 		PegawaiId:     req.PegawaiId,
 		KodeOpd:       req.KodeOpd,
 		Tahun:         req.Tahun,
-		LevelPk:       levelPk,
+		LevelPk:       levelPks,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
 	if err != nil {
@@ -459,10 +460,10 @@ func (s *PenetapanIndividuService) FindRenjaIndividu(
 	}
 	// TODO DELETE AFTER MIGRATING
 	// filter pk disini, karena jika di db, ada yang bakal error
-	if levelPk > 0 {
+	if len(levelPks) > 0 {
 		var filteredRenjas []domain.RenjaIndividu
 		for _, pk := range renjas {
-			if pk.LevelPk == levelPk {
+			if slices.Contains(levelPks, pk.LevelPk) {
 				filteredRenjas = append(filteredRenjas, pk)
 			}
 		}
@@ -591,11 +592,11 @@ func (s *PenetapanIndividuService) FindRenaksiIndividu(
 ) (web.RenaksiPenetapanIndividuResponse, error) {
 	s.Logger.Info("FindRenaksiIndividu")
 
-	var levelPk int
+	var levelPks []int
 	// mapping level pegawai ke level pk
 	if req.LevelPegawai != "" {
 		var errLevel error
-		levelPk, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
+		levelPks, errLevel = helper.FindLevelPkByLevelPegawai(req.LevelPegawai)
 		if errLevel != nil {
 			return web.RenaksiPenetapanIndividuResponse{}, errLevel
 		}
@@ -607,7 +608,7 @@ func (s *PenetapanIndividuService) FindRenaksiIndividu(
 		KodeOpd:       req.KodeOpd,
 		Tahun:         req.Tahun,
 		Bulan:         req.Bulan,
-		LevelPk:       levelPk,
+		LevelPk:       levelPks,
 	}
 	activeSnapshot, err := s.getActiveSnapshot(ctx, snapshot)
 	if err != nil {
@@ -622,10 +623,10 @@ func (s *PenetapanIndividuService) FindRenaksiIndividu(
 	}
 	// TODO DELETE AFTER MIGRATING
 	// filter pk disini, karena jika di db, ada yang bakal error
-	if levelPk > 0 {
+	if len(levelPks) > 0 {
 		var filteredPks []domain.PkPenetapan
 		for _, pk := range pkIndividus {
-			if pk.LevelPk == levelPk {
+			if slices.Contains(levelPks, pk.LevelPk) {
 				filteredPks = append(filteredPks, pk)
 			}
 		}

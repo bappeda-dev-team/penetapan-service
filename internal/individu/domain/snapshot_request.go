@@ -15,7 +15,7 @@ type SnapshotPenetapan struct {
 	GeneratedBy    *string
 	IsActive       bool
 	Bulan          int
-	LevelPk        int
+	LevelPk        []int
 }
 
 type ActiveSnapshot struct {
